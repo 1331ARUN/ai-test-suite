@@ -138,9 +138,6 @@ public class SmartElement {
         }
     }
 
-    // ─────────────────────────────────────────────
-    //  By builder
-    // ─────────────────────────────────────────────
 
     public static By buildBy(String by, String value){
         return switch (by.toLowerCase()) {
