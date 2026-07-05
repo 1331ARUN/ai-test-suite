@@ -1,0 +1,14 @@
+target/
+.idea/
+*.iml
+*.class
+reports/screenshots/
+reports/triage_report.json
+
+# Never commit API keys
+config.properties.local
+*.env
+
+# Keep healed locators tracked (they're useful for review)
+# healed/healed_locators.json  ← intentionally NOT ignored
+src/main/resources/config.properties

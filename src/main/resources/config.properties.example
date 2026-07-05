@@ -1,0 +1,21 @@
+# Application Config
+base.url=https://automationexercise.com
+api.base.url=https://automationexercise.com/api
+
+# Browser Config
+browser=chrome
+headless=false
+implicit.wait=10
+explicit.wait=15
+
+
+# Claude AI Config
+gemini.api.key=YOUR_GEMINI_API_KEY_HERE
+# Locators Config
+locators.file=locators/locators.json
+healed.locators.file=healed/healed_locators.json
+
+# Test Data
+test.user.email=testuser@aetest.com
+test.user.password=Test@1234
+test.user.name=AE TestUser

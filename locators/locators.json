@@ -1,0 +1,41 @@
+{
+  "login_email":        { "by": "name",  "value": "email" },
+  "login_password":     { "by": "name",  "value": "password" },
+  "login_button":       { "by": "css",   "value": "button[data-qa='login-button']" },
+
+  "signup_name":        { "by": "name",  "value": "name" },
+  "signup_email":       { "by": "css",   "value": "input[data-qa='signup-email']" },
+  "signup_button":      { "by": "css",   "value": "button[data-qa='signup-button']" },
+
+  "nav_login":          { "by": "css",   "value": "a[href='/login']" },
+  "nav_cart":           { "by": "css",   "value": "a[href='/view_cart']" },
+  "nav_logout":         { "by": "css",   "value": "a[href='/logout']" },
+
+  "search_input":       { "by": "id",    "value": "search_product" },
+  "search_button":      { "by": "id",    "value": "submit_search" },
+  "search_results":     { "by": "css",   "value": ".productinfo" },
+
+  "add_to_cart":        { "by": "css",   "value": ".product-overlay .add-to-cart" },
+  "continue_shopping":  { "by": "css",   "value": "button[data-dismiss='modal']" },
+  "cart_button":        { "by": "css",   "value": "a[href='/view_cart']" },
+
+  "checkout_button":    { "by": "css",   "value": ".check_out" },
+  "place_order":        { "by": "css",   "value": "a[href='/payment']" },
+
+  "card_name":          { "by": "css",   "value": "input[data-qa='name-on-card']" },
+  "card_number":        { "by": "css",   "value": "input[data-qa='card-number']" },
+  "card_cvc":           { "by": "css",   "value": "input[data-qa='cvc']" },
+  "card_expiry_month":  { "by": "css",   "value": "input[data-qa='expiry-month']" },
+  "card_expiry_year":   { "by": "css",   "value": "input[data-qa='expiry-year']" },
+  "pay_confirm":        { "by": "css",   "value": "button[data-qa='pay-button']" },
+
+  "contact_name":       { "by": "css",   "value": "input[data-qa='name']" },
+  "contact_email":      { "by": "css",   "value": "input[data-qa='email']" },
+  "contact_subject":    { "by": "css",   "value": "input[data-qa='subject']" },
+  "contact_message":    { "by": "css",   "value": "textarea[data-qa='message']" },
+  "contact_submit":     { "by": "css",   "value": "input[data-qa='submit-button']" },
+
+  "success_message":    { "by": "css",   "value": "#success_subscribe" },
+  "logged_in_text":     { "by": "css",   "value": "li:nth-child(10) a" },
+  "order_placed":       { "by": "css",   "value": "h2[data-qa='order-placed']" }
+}
