@@ -6,13 +6,11 @@ on:
   pull_request:
     branches: [ main ]
   schedule:
-    # Full UI suite nightly at 10 PM IST (4:30 PM UTC)
     - cron: '30 16 * * *'
-  workflow_dispatch:   # Manual trigger
+  workflow_dispatch:
 
 jobs:
 
-  # ─── API Tests: Run on every push ───────────────────────────────
   api-tests:
     name: API Tests
     runs-on: ubuntu-latest
@@ -45,7 +43,6 @@ jobs:
           name: allure-api-results
           path: target/allure-results
 
-  # ─── UI Tests: Run nightly or on manual trigger ─────────────────
   ui-tests:
     name: UI Tests (Nightly)
     runs-on: ubuntu-latest
@@ -82,7 +79,7 @@ jobs:
           name: allure-ui-results
           path: target/allure-results
 
-      - name: Upload healed locators (if any)
+      - name: Upload healed locators
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -90,7 +87,7 @@ jobs:
           path: healed/healed_locators.json
           if-no-files-found: ignore
 
-      - name: Upload triage report (if any failures)
+      - name: Upload triage report
         if: failure()
         uses: actions/upload-artifact@v4
         with:
@@ -116,14 +113,16 @@ jobs:
                 body: `## 🤖 AI Failure Triage Report\n| Test | Type | Severity | Bug Title |\n|---|---|---|---|\n${summary}`
               });
             } catch(e) { console.log('No triage report found'); }
-        publish-report:
+
+  publish-report:
     name: Publish Allure Report
     runs-on: ubuntu-latest
     needs: [api-tests]
     if: always()
 
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout code
+        uses: actions/checkout@v4
 
       - name: Download Allure results
         uses: actions/download-artifact@v4
